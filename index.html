@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="cyan">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portofolio Lengkap & Interaktif Satria Pratama - Creative Front-End Developer & UI/UX Specialist. Fitur interaktif: Pencarian Cepat, Sertifikat Resmi, dan Linimasa Karier.">
+  <meta name="keywords"
+    content="Portfolio, Front-End Developer, UI/UX Designer, Creative Technologist, Satria Pratama, Web Developer Ruteng, Interactive Portfolio">
+  <title>Satria Pratama | Creative Front-End Developer & UI/UX Specialist</title>
+
+  <!-- Google Fonts: Outfit & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome CDN untuk Ikon Modern -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==============================================
+       INDIKATOR PROGRES SCROLL ATAS
+  =============================================== -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- ==============================================
+       HEADER & NAVIGASI FLOATING MINIMALIS
+  =============================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Beranda Satria Pratama">
+        <span class="brand-dot" title="Tersedia untuk kolaborasi (WITA)"></span>
+        <span class="logo-symbol">&lt;</span>Satria<span class="logo-accent">.dev</span><span
+          class="logo-symbol">/&gt;</span>
+      </a>
+
+      <!-- Menu Navigasi Utama -->
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#hero" class="nav-link active">Beranda</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">Tentang</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">Keahlian</a></li>
+          <li class="nav-item"><a href="#journey" class="nav-link">Linimasa</a></li>
+          <li class="nav-item"><a href="#certificates" class="nav-link">Sertifikat</a></li>
+        </ul>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <!-- Utilitas & CTA Minimalis -->
+        <div class="nav-actions">
+          <div class="nav-utility-group">
+            <button class="nav-icon-btn" id="btnOpenSearch" aria-label="Pencarian Cepat (Ctrl+K)"
+              title="Pencarian Cepat (Ctrl+K)">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <!-- Dark / Light Mode Toggle -->
+            <button class="nav-icon-btn" id="btnToggleTheme" aria-label="Ganti ke Mode Terang"
+              title="Ganti ke Mode Terang">
+              <i class="fa-solid fa-sun" id="themeToggleIcon"></i>
+            </button>
+
+            <!-- CV PDF -->
+            <a href="cv-satria-pratama.pdf" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" id="btnNavCv"
+              aria-label="Lihat CV (PDF)" title="Lihat CV (PDF)">
+              <i class="fa-solid fa-file-pdf"></i>
+            </a>
+          </div>
+
+          <a href="#contact" class="nav-link btn-nav-cta">Kontak</a>
+        </div>
+      </nav>
+
+      <!-- Tombol Hamburger Mobile -->
+      <button class="nav-toggle" id="navToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==============================================
+       HERO SECTION DENGAN KANVAS PARTIKEL, STATS & TYPEWRITER
+  =============================================== -->
+  <section class="hero-section" id="hero">
+    <!-- Latar Belakang Kanvas Partikel Interaktif (Multi-Mode) -->
+    <canvas id="particleCanvas" class="hero-canvas"></canvas>
+
+    <div class="hero-glow-blob hero-glow-1"></div>
+    <div class="hero-glow-blob hero-glow-2"></div>
+
+    <div class="container hero-content">
+      <div class="badge-status reveal">
+        <span class="pulse-dot"></span>
+        <span>Terbuka untuk Kolaborasi & Proyek Baru (Q3/Q4)</span>
+      </div>
+
+      <h1 class="hero-title reveal">
+        Menciptakan Pengalaman Digital yang <span class="text-gradient">Imersif & Elegan</span>
+      </h1>
+
+      <p class="hero-subtitle reveal">
+        Halo! Saya <span class="highlight-name">Frederich Satria Pratama Putra Jehadu</span>, seorang
+        <span class="typewriter-wrapper">
+          <span id="typewriter" class="typewriter-text"></span>
+          <span class="typewriter-cursor">|</span>
+        </span>
+      </p>
+
+      <p class="hero-description reveal">
+        Hidup itu seperti coding: kalau ada error, jangan panik. Cari bug-nya, perbaiki, lalu run ulang sampai berhasil.
+      </p>
+
+      <div class="hero-cta-group reveal">
+        <a href="#about" class="btn btn-primary">
+          <span>Tentang Saya</span>
+          <i class="fa-solid fa-arrow-down-long"></i>
+        </a>
+        <a href="#certificates" class="btn btn-accent-glow">
+          <i class="fa-solid fa-award"></i>
+          <span>Sertifikat Resmi</span>
+        </a>
+      </div>
+
+      <!-- Quick Metrics Counters -->
+      <div class="hero-stats-grid reveal">
+        <div class="stat-card">
+          <span class="stat-num" data-target="4">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Tahun Pengalaman</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="50">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Proyek Terselesaikan</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="99">0</span><span class="stat-plus">%</span>
+          <span class="stat-label">PageSpeed & Performa</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="100">0</span><span class="stat-plus">%</span>
+          <span class="stat-label">Komitmen Kepuasan</span>
+        </div>
+      </div>
+
+      <!-- Tautan Sosial Media Cepat -->
+      <div class="hero-socials reveal">
+        <span class="socials-label">Sosial Media & Tautan:</span>
+        <div class="social-icons">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="GitHub Satria">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="LinkedIn Satria">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="Instagram Satria">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="Dribbble Satria">
+            <i class="fa-brands fa-dribbble"></i>
+          </a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="social-link"
+            aria-label="WhatsApp Satria">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indikator Scroll Bawah -->
+    <a href="#about" class="scroll-indicator" aria-label="Scroll ke bagian Tentang Saya">
+      <span class="mouse-icon">
+        <span class="wheel"></span>
+      </span>
+      <span class="scroll-text">Scroll ke Bawah</span>
+    </a>
+
+
+  </section>
+
+  <!-- ==============================================
+       PEMBATAS SECTION: BERANDA -> TENTANG SAYA
+  =============================================== -->
+  <div class="section-boundary" aria-hidden="true">
+    <div class="boundary-track">
+      <span class="boundary-line left"></span>
+      <div class="boundary-badge">
+        <span class="boundary-pulse"></span>
+        <i class="fa-regular fa-user"></i>
+      </div>
+      <span class="boundary-line right"></span>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       ABOUT ME / BIO DATA SECTION
+  =============================================== -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Profil Diri</span>
+        <h2 class="section-title">Merajut <span class="text-gradient">Kreativitas & Logika</span></h2>
+        <p class="section-desc">Apa yang kamu tanam hari ini akan tumbuh jadi kekuatan mu di masa depan , terus belajar
+          terus melangkah karena masa depanmu pantas di perjuangkan.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Kolom Foto: Modern Glassmorphic Profile Card -->
+        <div class="about-media reveal">
+          <div class="profile-card-frame">
+            <div class="profile-card-glow" aria-hidden="true"></div>
+            
+            <div class="profile-card-inner">
+              <div class="profile-photo-wrapper">
+                <img src="satria-profile.jpg" alt="Satria Pratama - Foto Profil" class="profile-card-img" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Biodata & Penjelasan -->
+        <div class="about-text-content reveal">
+          <h3 class="about-lead">
+            Saya percaya bahwa setiap piksel, interaksi mikro, dan animasi halus menentukan kesan pertama pengguna.
+          </h3>
+          <p class="about-paragraph">
+            Dengan dedikasi mendalam dalam ekosistem rekayasa web modern dan perancangan antarmuka pengguna, saya
+            merancang produk digital yang tidak hanya berkinerja secepat kilat namun juga memikat mata dengan sentuhan
+            elegan <em>glassmorphism</em>, tipografi modern, dan palet warna yang harmonis.
+          </p>
+
+          <!-- Bio Data Poin Penting -->
+          <div class="bio-info-grid">
+            <div class="bio-item">
+              <span class="bio-label">Nama Lengkap</span>
+              <span class="bio-value">Frederich Satria Pratama Putra Jehadu</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Domisili</span>
+              <span class="bio-value">Ruteng, Manggarai, NTT, Indonesia</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Pendidikan</span>
+              <span class="bio-value">Sistem Informasi (Software & UX)</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Status</span>
+              <span class="bio-value text-accent">Mahasiswa Aktif & Freelancer</span>
+            </div>
+          </div>
+
+          <!-- Minat & Eksplorasi Kreatif -->
+          <div class="interests-box">
+            <span class="interests-label"><i class="fa-solid fa-compass"></i> Fokus & Minat Riset:</span>
+            <div class="interest-tags">
+              <span class="interest-tag">⚡ Creative Coding</span>
+              <span class="interest-tag">🎨 Design Systems</span>
+              <span class="interest-tag">🌐 Interactive Canvas & Web</span>
+              <span class="interest-tag">📱 Responsive UI/UX</span>
+              <span class="interest-tag">🚀 Micro-Interactions 60fps</span>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Bio -->
+          <div class="about-actions">
+            <a href="#certificates" class="btn btn-primary"><i class="fa-solid fa-award"></i> Lihat Sertifikat Resmi</a>
+            <a href="cv-satria-pratama.pdf" download="CV-Frederich-Satria-Pratama.pdf" class="btn btn-outline"
+              id="btnDownloadResume">
+              <i class="fa-solid fa-file-arrow-down"></i> Unduh CV (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       PEMBATAS SECTION: TENTANG -> KEAHLIAN & TECH STACK
+  =============================================== -->
+  <div class="section-boundary" aria-hidden="true">
+    <div class="boundary-track">
+      <span class="boundary-line left"></span>
+      <div class="boundary-badge">
+        <span class="boundary-pulse"></span>
+        <i class="fa-solid fa-code"></i>
+      </div>
+      <span class="boundary-line right"></span>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       INTERACTIVE SKILLS MATRIX & TECH PLAYGROUND SECTION
+  =============================================== -->
+  <section class="skills-section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Keahlian & Penguasaan</span>
+        <h2 class="section-title">Matriks Teknologi & <span class="text-gradient">Tech Stack</span></h2>
+        <p class="section-desc">Eksplorasi kumpulan alat, bahasa, dan pustaka pemrograman yang saya gunakan setiap hari
+          untuk membangun produk digital berkelas tinggi.</p>
+      </div>
+
+      <!-- Filter Kategori & Search Bar Keahlian -->
+      <div class="skills-control-bar reveal">
+        <div class="skills-filter-tabs">
+          <button class="skill-filter-btn active" data-skill-filter="all">Semua</button>
+          <button class="skill-filter-btn" data-skill-filter="frontend">Frontend</button>
+          <button class="skill-filter-btn" data-skill-filter="design">UI/UX & Desain</button>
+          <button class="skill-filter-btn" data-skill-filter="tools">Tools & Backend</button>
+          <button class="skill-filter-btn" data-skill-filter="creative">Creative Tech</button>
+        </div>
+
+        <div class="skills-search-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="skillSearchInput" placeholder="Cari teknologi (misal: React, CSS, Figma)..."
+            aria-label="Cari teknologi">
+        </div>
+      </div>
+
+      <!-- Grid Kartu Keahlian Interaktif -->
+      <div class="skills-grid reveal" id="skillsGrid">
+        <!-- Item 1: HTML5 & Semantic Web -->
+        <div class="skill-card" data-cat="frontend" data-name="html5" data-years="4 Tahun"
+          data-desc="Penataan struktur dokumen yang semantik, aksesibel (WCAG 2.1), dan optimal untuk SEO mesin pencari.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap html-icon">
+              <i class="fa-brands fa-html5"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">HTML5 Semantik</h4>
+              <span class="skill-badge-level">Expert</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Penataan struktur dokumen yang semantik, aksesibel (WCAG 2.1), dan optimal untuk
+            SEO mesin pencari.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 4+ Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail HTML5">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 2: Modern CSS3 & Grid -->
+        <div class="skill-card" data-cat="frontend" data-name="css3" data-years="4 Tahun"
+          data-desc="Penguasaan CSS Grid modern, Flexbox, animasi transisi 60fps, CSS Variables dinamis, dan Glassmorphism.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap css-icon">
+              <i class="fa-brands fa-css3-alt"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">Modern CSS & Grid</h4>
+              <span class="skill-badge-level">Expert</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Penguasaan CSS Grid modern, Flexbox, animasi transisi 60fps, CSS Variables dinamis,
+            dan Glassmorphism.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 4+ Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail CSS3">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 3: Vanilla JavaScript ES6+ -->
+        <div class="skill-card" data-cat="frontend" data-name="javascript" data-years="3.5 Tahun"
+          data-desc="Arsitektur Vanilla JavaScript murni tanpa ketergantungan berat, DOM manipulation cepat, Web Audio API, Async/Await.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap js-icon">
+              <i class="fa-brands fa-js"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">JavaScript (ES6+)</h4>
+              <span class="skill-badge-level">Advanced</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Arsitektur Vanilla JavaScript murni tanpa ketergantungan berat, DOM manipulation
+            cepat, Web Audio API, Async/Await.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 3.5 Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail JavaScript">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 4: React.js & Vite Ecosystem -->
+        <div class="skill-card" data-cat="frontend" data-name="react" data-years="3 Tahun"
+          data-desc="Pengembangan aplikasi berbasis komponen SPA reaktif menggunakan React Hooks, Context API, state management, dan Vite bundling super kencang.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap react-icon">
+              <i class="fa-brands fa-react"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">React & Vite Ecosystem</h4>
+              <span class="skill-badge-level">Advanced</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Pengembangan aplikasi SPA reaktif menggunakan React Hooks, Context API, state
+            management, dan Vite bundling cepat.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 3 Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail React">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 5: UI/UX & Prototyping (Figma) -->
+        <div class="skill-card" data-cat="design" data-name="figma" data-years="4 Tahun"
+          data-desc="Penyusunan wireframe, high-fidelity mockups, design tokens, autolayout responsif, dan prototipe interaktif untuk pengujian pengguna.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap figma-icon">
+              <i class="fa-brands fa-figma"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">Figma & UI/UX Design</h4>
+              <span class="skill-badge-level">Expert</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Penyusunan wireframe, high-fidelity mockups, design tokens, autolayout responsif,
+            dan prototipe interaktif.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 4+ Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail Figma">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 6: HTML5 Canvas 2D & Particles -->
+        <div class="skill-card" data-cat="creative" data-name="canvas" data-years="2.5 Tahun"
+          data-desc="Manipulasi grafis kanvas 2D, animasi partikel berbasis fisika matematis, game arcade ringan, dan efek visual interaktif.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap canvas-icon">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">Canvas 2D & Creative Code</h4>
+              <span class="skill-badge-level">Proficient</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Manipulasi grafis kanvas 2D, animasi partikel berbasis fisika matematis, dan efek
+            visual interaktif.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 2.5 Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail Canvas">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 7: Git, GitHub & CI/CD -->
+        <div class="skill-card" data-cat="tools" data-name="git" data-years="3.5 Tahun"
+          data-desc="Pengelolaan version control kolaboratif, branching strategy (Git Flow), pull requests review, dan deployment otomatis (Vercel/Netlify/GitHub Pages).">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap git-icon">
+              <i class="fa-brands fa-git-alt"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">Git & Version Control</h4>
+              <span class="skill-badge-level">Advanced</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Pengelolaan version control kolaboratif, strategi branching Git Flow, pull request
+            review, dan deployment otomatis.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 3.5 Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail Git">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Item 8: Performance Tuning & Web Vitals -->
+        <div class="skill-card" data-cat="tools" data-name="perf" data-years="3 Tahun"
+          data-desc="Audit Lighthouse 95+, asset minification, lazy loading cerdas, CLS (Cumulative Layout Shift) prevention, dan optimalisasi rendering 60fps.">
+          <div class="skill-card-top">
+            <div class="skill-icon-wrap perf-icon">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <div class="skill-meta">
+              <h4 class="skill-name">PageSpeed & Performance</h4>
+              <span class="skill-badge-level">Advanced</span>
+            </div>
+          </div>
+          <p class="skill-card-desc">Audit Lighthouse, minifikasi aset, lazy loading cerdas, pencegahan CLS, dan
+            optimalisasi rendering 60fps.</p>
+          <div class="skill-card-bottom">
+            <span><i class="fa-regular fa-clock"></i> 3 Tahun Pengalaman</span>
+            <button class="btn-inspect-skill" aria-label="Lihat detail Performance">Inspeksi <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Tech Inspector / Code Playground Card -->
+      <div class="tech-inspector-card reveal" id="techInspectorCard">
+        <div class="inspector-header">
+          <div class="inspector-title-group">
+            <div class="inspector-badge">
+              <i class="fa-solid fa-code"></i> Live Tech Inspector
+            </div>
+            <h4 class="inspector-tech-title" id="inspectorTitle">Modern CSS & Grid Architecture</h4>
+          </div>
+          <span class="inspector-tag-live" id="inspectorLevel">Tingkat Penguasaan: Expert</span>
+        </div>
+
+        <div class="inspector-body">
+          <p class="inspector-description" id="inspectorDesc">
+            Implementasi layout adaptif masa depan menggunakan CSS Subgrid, Container Queries, dan HSL custom variables
+            yang menghasilkan tampilan responsif di seluruh resolusi layar tanpa pembengkakan ukuran berkas.
+          </p>
+          <div class="inspector-code-block">
+            <div class="code-header">
+              <span class="code-lang" id="codeLang">CSS / Architecture</span>
+              <button class="btn-copy-code" id="btnCopyInspectorCode" title="Salin Kode">
+                <i class="fa-regular fa-copy"></i> Salin
+              </button>
+            </div>
+            <pre><code id="inspectorCode">.responsive-glass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       PEMBATAS SECTION: KEAHLIAN -> LINIMASA PENDIDIKAN & KARIER
+  =============================================== -->
+  <div class="section-boundary" aria-hidden="true">
+    <div class="boundary-track">
+      <span class="boundary-line left"></span>
+      <div class="boundary-badge">
+        <span class="boundary-pulse"></span>
+        <i class="fa-solid fa-timeline"></i>
+      </div>
+      <span class="boundary-line right"></span>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       CAREER & EDUCATION JOURNEY TIMELINE SECTION
+  =============================================== -->
+  <section class="journey-section" id="journey">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Jejak Langkah</span>
+        <h2 class="section-title">Linimasa <span class="text-gradient">Pendidikan & Karier</span></h2>
+        <p class="section-desc">Orang sukses tidak dilahirkan dari jalan yang mulus, melainkan dari keberanian
+          menghentakkan kaki di jalur yang terjal setiap langkah yang kamu ambil adalah bukti nyata bahwa kamu menolak
+          untuk menyerah pada keadaan.</p>
+      </div>
+
+      <!-- Filter Kategori Linimasa -->
+      <div class="timeline-filters reveal">
+        <button class="tl-filter-btn active" data-tl-filter="all">Semua Perjalanan</button>
+        <button class="tl-filter-btn" data-tl-filter="work">SD - SMP</button>
+        <button class="tl-filter-btn" data-tl-filter="edu">SMA</button>
+        <button class="tl-filter-btn" data-tl-filter="award">Perguruan Tinggi</button>
+      </div>
+
+      <!-- Pohon Linimasa Interaktif -->
+      <div class="timeline-tree reveal" id="timelineTree">
+
+        <!-- Milestone 1: SD -->
+        <div class="timeline-node" data-type="work">
+          <div class="timeline-dot">
+            <i class="fa-solid fa-book-open logo-book"></i>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <span class="timeline-period"><i class="fa-regular fa-calendar"></i> 2014 — 2020</span>
+              <span class="timeline-badge badge-active">Tamat</span>
+            </div>
+            <h3 class="timeline-role">SD - Jejak Pertama</h3>
+            <h4 class="timeline-org"><i class="fa-solid fa-building"></i> SDK Santa Agnes Ruteng</h4>
+            <p class="timeline-text">
+              Awal dari sebuah perjalanan panjang, tempat rasa ingin tahu dan semangat belajar mulai tumbuh.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 2: SMP -->
+        <div class="timeline-node" data-type="work">
+          <div class="timeline-dot">
+            <i class="fa-solid fa-book-open logo-book"></i>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <span class="timeline-period"><i class="fa-regular fa-calendar"></i> 2020 — 2023</span>
+              <span class="timeline-badge">Tamat</span>
+            </div>
+            <h3 class="timeline-role">SMP - Langkah yang bertumbuh</h3>
+            <h4 class="timeline-org"><i class="fa-solid fa-building"></i> SMPN 1 LANGKE REMBONG</h4>
+            <p class="timeline-text">
+              Mulai mengenal diri,mengembangkan kemampuan, dan menentukan berbagai hal yang menarik untuk dipelajari.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 3: SMA -->
+        <div class="timeline-node" data-type="edu">
+          <div class="timeline-dot">
+            <i class="fa-solid fa-book-open logo-book"></i>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <span class="timeline-period"><i class="fa-regular fa-calendar"></i> 2023 — 2026</span>
+              <span class="timeline-badge badge-edu">Tamat</span>
+            </div>
+            <h3 class="timeline-role">SMA - Menentukan Arah</h3>
+            <h4 class="timeline-org"><i class="fa-solid fa-building"></i> SMAN 1 LANGKE REMBONG</h4>
+            <p class="timeline-text">
+              Memperluas wawasan, mengasah potensi, dan mulai menentukan arah menuju masa depan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 4: Kuliah -->
+        <div class="timeline-node" data-type="award">
+          <div class="timeline-dot">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <span class="timeline-period"><i class="fa-regular fa-calendar"></i> 2026 - Sekarang</span>
+              <span class="timeline-badge badge-award">Sedang Berjalan</span>
+            </div>
+            <h3 class="timeline-role">Kuliah - Merangkai Masa Depan</h3>
+            <h4 class="timeline-org"><i class="fa-solid fa-university"></i> Universitas Merdeka Malang</h4>
+            <p class="timeline-text">
+              Mengubah pengetauhan menjadi kemampuan, memperdalam bidang sistem informasi,dan terus berkembang untuk
+              mencapai tujuan.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       PEMBATAS SECTION: LINIMASA -> SERTIFIKAT
+  =============================================== -->
+  <div class="section-boundary" aria-hidden="true">
+    <div class="boundary-track">
+      <span class="boundary-line left"></span>
+      <div class="boundary-badge">
+        <span class="boundary-pulse"></span>
+        <i class="fa-solid fa-award"></i>
+      </div>
+      <span class="boundary-line right"></span>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       CERTIFICATES & PROFESSIONAL HONORS SECTION
+  =============================================== -->
+  <section class="certificates-section" id="certificates">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Kredensial & Validasi</span>
+        <h2 class="section-title">Sertifikasi & <span class="text-gradient">Kompetensi Resmi</span></h2>
+        <p class="section-desc">Pengakuan kompetensi teknis dari berbagai institusi teknologi global terkemuka untuk
+          menjamin standar mutu rekayasa web terbaik.</p>
+      </div>
+
+      <div class="certificates-grid reveal">
+        <!-- Sertifikat 1: NVIDIA Agentic AI -->
+        <div class="cert-card">
+          <div class="cert-icon-wrapper cert-logo-wrapper">
+            <img src="logo-nvidia.png" alt="Logo Resmi NVIDIA" class="cert-brand-img">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">NVIDIA</span>
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> 20 Nov 2026</span>
+            </div>
+            <h3 class="cert-title">Building Agentic AI Applications with LLMs</h3>
+            <p class="cert-meta">Fokus: Arsitektur Agen AI Otonom, Integrasi Large Language Models, Multi-Agent Systems, Tool Calling & RAG.</p>
+            <div class="cert-footer">
+              <a href="sertifikat-nvidia-agentic-ai.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-cert" title="Buka Dokumen PDF">
+                <i class="fa-regular fa-file-pdf"></i> Buka Dokumen PDF
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sertifikat 2: HP LIFE Keamanan Siber -->
+        <div class="cert-card">
+          <div class="cert-icon-wrapper cert-logo-wrapper">
+            <img src="logo-hp.png" alt="Logo Resmi HP" class="cert-brand-img">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">HP LIFE | HP Foundation</span>
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> 13 Nov 2026</span>
+            </div>
+            <h3 class="cert-title">Pengantar untuk Pemahaman Keamanan Siber</h3>
+            <p class="cert-meta">Fokus: Pemahaman komprehensif ancaman siber, mitigasi serangan daring, proteksi integritas data & kepatuhan privasi bisnis.</p>
+            <div class="cert-footer">
+              <a href="sertifikat-hp-keamanan-siber.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-cert" title="Buka Dokumen PDF">
+                <i class="fa-regular fa-file-pdf"></i> Buka Dokumen PDF
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sertifikat 3: HP LIFE Sains dan Analitik Data -->
+        <div class="cert-card">
+          <div class="cert-icon-wrapper cert-logo-wrapper">
+            <img src="logo-hp.png" alt="Logo Resmi HP" class="cert-brand-img">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">HP LIFE | HP Foundation</span>
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> 13 Nov 2026</span>
+            </div>
+            <h3 class="cert-title">Sains dan Analitik Data</h3>
+            <p class="cert-meta">Fokus: Praktik, metodologi, dan perangkat analitik data terkemuka untuk optimalisasi dan pengambilan keputusan bisnis berbasis data.</p>
+            <div class="cert-footer">
+              <a href="sertifikat-hp-sains-analitik-data.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-cert" title="Buka Dokumen PDF">
+                <i class="fa-regular fa-file-pdf"></i> Buka Dokumen PDF
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sertifikat 4: HP LIFE AI untuk Profesional Bisnis -->
+        <div class="cert-card">
+          <div class="cert-icon-wrapper cert-logo-wrapper">
+            <img src="logo-hp.png" alt="Logo Resmi HP" class="cert-brand-img">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">HP LIFE | HP Foundation</span>
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> 13 Nov 2026</span>
+            </div>
+            <h3 class="cert-title">AI untuk Profesional Bisnis</h3>
+            <p class="cert-meta">Fokus: Penerapan strategis teknologi AI dalam ekosistem bisnis modern, prompt engineering profesional, dan etika implementasi AI.</p>
+            <div class="cert-footer">
+              <a href="sertifikat-hp-ai-bisnis.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-cert" title="Buka Dokumen PDF">
+                <i class="fa-regular fa-file-pdf"></i> Buka Dokumen PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       PEMBATAS SECTION: SERTIFIKAT -> KONTAK
+  =============================================== -->
+  <div class="section-boundary" aria-hidden="true">
+    <div class="boundary-track">
+      <span class="boundary-line left"></span>
+      <div class="boundary-badge">
+        <span class="boundary-pulse"></span>
+        <i class="fa-regular fa-paper-plane"></i>
+      </div>
+      <span class="boundary-line right"></span>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       CONTACT SECTION (FORMULIR DENGAN VALIDASI JS)
+  =============================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Mari Berkolaborasi</span>
+        <h2 class="section-title">Mulai Sebuah <span class="text-gradient">Percakapan Bermakna</span></h2>
+        <p class="section-desc">Punya ide proyek brilian, tawaran kolaborasi, atau sekadar ingin menyapa? Kirim pesan
+          Anda melalui formulir di bawah ini.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <!-- Informasi Kontak Langsung -->
+        <div class="contact-info-card reveal">
+          <div class="info-card-header">
+            <h3>Informasi Kontak</h3>
+            <p>Saya biasanya membalas pesan dalam waktu kurang dari 24 jam kerja.</p>
+          </div>
+
+          <div class="contact-details-list">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div class="contact-text">
+                <span class="contact-title">Kirim Surel</span>
+                <a href="mailto:satriajehadu@gmail.com" class="contact-link">satriajehadu@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div class="contact-text">
+                <span class="contact-title">WhatsApp Bisnis</span>
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="contact-link">+62
+                  812-3456-7890</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="contact-text">
+                <span class="contact-title">Lokasi Kerja</span>
+                <span class="contact-desc">Ruteng, Manggarai, NTT, Indonesia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Ketersediaan Real-Time -->
+          <div class="availability-card">
+            <div class="avail-indicator">
+              <span class="avail-ping"></span>
+              <span class="avail-dot"></span>
+            </div>
+            <div>
+              <h4 class="avail-title">Tersedia untuk Q3/Q4</h4>
+              <p class="avail-desc">Menerima proyek freelance, konsultasi UI/UX, dan kontrak kerja sama pengembangan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulir Kontak Interaktif -->
+        <div class="contact-form-card reveal">
+          <form id="contactForm" class="contact-form" novalidate>
+            <!-- Input Nama -->
+            <div class="form-group">
+              <label for="userName" class="form-label">Nama Lengkap <span class="req">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="userName" name="name" class="form-input" placeholder="Contoh: Raden Wijaya"
+                  required autocomplete="name">
+              </div>
+              <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <!-- Input Email -->
+            <div class="form-group">
+              <label for="userEmail" class="form-label">Alamat Surel <span class="req">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="userEmail" name="email" class="form-input" placeholder="nama@perusahaan.com"
+                  required autocomplete="email">
+              </div>
+              <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <!-- Input Subjek / Topik -->
+            <div class="form-group">
+              <label for="userSubject" class="form-label">Topik Diskusi</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-tag input-icon"></i>
+                <input type="text" id="userSubject" name="subject" class="form-input"
+                  placeholder="Contoh: Pembuatan Website Portofolio / Brand Baru">
+              </div>
+            </div>
+
+            <!-- Input Pesan -->
+            <div class="form-group">
+              <label for="userMessage" class="form-label">Deskripsi Pesan <span class="req">*</span></label>
+              <div class="input-wrapper textarea-wrapper">
+                <i class="fa-regular fa-comment-dots input-icon textarea-icon"></i>
+                <textarea id="userMessage" name="message" class="form-input form-textarea" rows="4"
+                  placeholder="Ceritakan detail proyek, linimasa yang diharapkan, atau pertanyaan Anda di sini..."
+                  required></textarea>
+              </div>
+              <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <!-- Tombol Kirim dengan Animasi Loading -->
+            <button type="submit" class="btn btn-submit" id="btnSubmitForm">
+              <span class="btn-text">Kirim Pesan Sekarang</span>
+              <span class="btn-loader" id="btnLoader" aria-hidden="true">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+              </span>
+              <i class="fa-solid fa-paper-plane btn-icon-send"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       PEMUTAR MUSIK MINI KUSTOM (GLASSMORPHIC AUDIO DOCK)
+  =============================================== -->
+  <aside class="mini-music-dock" id="musicDock" aria-label="Pemutar Musik Latar Belakang">
+    <!-- Layar Mini Video Musik YouTube (Bisa dibuka/ditutup, audio tetap bermain) -->
+    <div class="music-video-screen" id="musicVideoScreen">
+      <div class="video-screen-header">
+        <span class="video-screen-badge"><i class="fa-brands fa-youtube text-danger"></i> Official MV • Neck Deep</span>
+        <button class="video-screen-close" id="btnCloseVideoScreen" aria-label="Tutup Layar Video"
+          title="Sembunyikan Video (Lagu Tetap Berjalan)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="video-iframe-container" id="videoIframeContainer">
+        <div id="ytPlayerContainer"></div>
+      </div>
+      <div class="video-screen-footer"
+        style="padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.6); font-size: 0.72rem; border-top: 1px solid rgba(255,255,255,0.08);">
+        <span style="color: var(--text-muted);"><i class="fa-solid fa-volume-high text-accent"></i> Audio Direct
+          Stream</span>
+        <a href="https://www.youtube.com/watch?v=VyPwEZTIpVc" target="_blank" rel="noopener noreferrer"
+          id="ytDirectWatchBtn"
+          style="color: var(--neon-cyan); text-decoration: none; display: flex; align-items: center; gap: 4px; font-weight: 500;">
+          <i class="fa-brands fa-youtube text-danger"></i> Tonton di YouTube <i
+            class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.65rem;"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="music-card">
+      <!-- Vinyl / Cover Musik -->
+      <div class="music-disc-wrapper" id="musicDiscWrapper">
+        <img src="https://img.youtube.com/vi/VyPwEZTIpVc/hqdefault.jpg" alt="Album Cover Neck Deep"
+          class="music-disc-img" id="musicDiscImg">
+        <div class="music-disc-center"></div>
+      </div>
+
+      <!-- Info Lagu & Kontrol -->
+      <div class="music-body">
+        <div class="music-header-row">
+          <div class="music-meta">
+            <span class="music-badge">Now Playing • Pop-Punk</span>
+            <div class="music-title-scroll">
+              <span class="music-title" id="musicTitle">Wish You Were Here</span>
+            </div>
+            <span class="music-artist" id="musicArtist">Neck Deep</span>
+          </div>
+
+          <!-- Animasi Equalizer Sound Wave -->
+          <div class="sound-wave-bars" id="soundWave" aria-hidden="true">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+            <span class="bar bar-4"></span>
+            <span class="bar bar-5"></span>
+          </div>
+        </div>
+
+        <!-- Progress Bar Interaktif -->
+        <div class="music-progress-wrapper" id="progressContainer">
+          <div class="music-progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="music-controls-row">
+          <span class="music-time" id="currentTime">00:00</span>
+
+          <div class="music-buttons">
+            <button class="music-btn" id="btnPrevTrack" aria-label="Lagu Sebelumnya">
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+
+            <button class="music-btn btn-play-main" id="btnPlayPause" aria-label="Putar Musik">
+              <i class="fa-solid fa-play" id="playIcon"></i>
+            </button>
+
+            <button class="music-btn" id="btnNextTrack" aria-label="Lagu Berikutnya">
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+          </div>
+
+          <!-- Tombol Mute / Volume Slider Ringkas -->
+          <div class="music-volume-group">
+            <button class="music-btn btn-volume" id="btnMute" aria-label="Mute Audio" title="Mute Audio">
+              <i class="fa-solid fa-volume-high" id="volumeIcon"></i>
+            </button>
+            <input type="range" min="0" max="1" step="0.05" value="0.75" class="volume-slider" id="volumeSlider"
+              aria-label="Pengatur Volume">
+          </div>
+
+          <!-- Tombol Daftar Lagu, Video MV, & Upload Lagu Sendiri -->
+          <div class="music-extra-controls">
+            <button class="music-btn" id="btnToggleVideo" aria-label="Tampilkan Video Musik"
+              title="Lihat Official Video Klip (MV)">
+              <i class="fa-solid fa-tv"></i>
+            </button>
+            <button class="music-btn" id="btnOpenPlaylist" aria-label="Daftar Lagu (Playlist)"
+              title="Pilih Lagu / Playlist">
+              <i class="fa-solid fa-list-ul"></i>
+            </button>
+            <button class="music-btn" id="btnUploadSong" aria-label="Putar Lagu Sendiri (MP3)"
+              title="Putar File MP3 Anda Sendiri">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </button>
+            <input type="file" id="audioFileInput" accept="audio/*" style="display: none;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Minimize / Expand Dock -->
+      <button class="music-dock-toggle" id="btnDockToggle" aria-label="Sembunyikan Pemutar Musik">
+        <i class="fa-solid fa-chevron-down" id="dockToggleIcon"></i>
+      </button>
+
+      <!-- Panel Popover Daftar Lagu & Custom Audio Picker -->
+      <div class="playlist-popover" id="playlistPopover" aria-hidden="true">
+        <div class="playlist-popover-header">
+          <h4><i class="fa-solid fa-compact-disc text-accent"></i> Pilih Lagu Anda</h4>
+          <button class="playlist-popover-close" id="playlistPopoverClose" aria-label="Tutup Daftar Lagu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="playlist-items-list" id="playlistItemsList">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+        <div class="playlist-custom-box">
+          <span class="custom-box-title"><i class="fa-solid fa-folder-open"></i> Punya Lagu Favorit Sendiri?</span>
+          <button class="btn btn-primary btn-sm btn-block" id="btnPickLocalSong">
+            <i class="fa-solid fa-file-audio"></i> Putar File MP3 dari Laptop
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Elemen Audio Tersembunyi (Akan diputar oleh script.js) -->
+    <audio id="audioElement" preload="auto" src="neck-deep-wish-you-were-here.m4a"></audio>
+  </aside>
+
+  <!-- ==============================================
+       MODAL: SPOTLIGHT COMMAND PALETTE (CTRL+K)
+  =============================================== -->
+  <div class="command-palette-modal" id="commandPaletteModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="cmd-palette-backdrop" id="cmdPaletteBackdrop"></div>
+    <div class="cmd-palette-container">
+      <div class="cmd-input-wrapper">
+        <i class="fa-solid fa-magnifying-glass cmd-search-icon"></i>
+        <input type="text" id="cmdInput"
+          placeholder="Ketik perintah atau cari fitur (misal: 'sertifikat', 'linimasa', 'tema')..." autocomplete="off"
+          spellcheck="false">
+        <span class="cmd-esc-tag">ESC</span>
+      </div>
+
+      <div class="cmd-results-list" id="cmdResultsList">
+        <!-- Kategori: Navigasi Halaman -->
+        <div class="cmd-group-title">Navigasi Halaman</div>
+        <div class="cmd-item" data-action="goto" data-target="#hero">
+          <i class="fa-solid fa-house"></i>
+          <span>Beranda / Hero Section</span>
+          <span class="cmd-item-badge">Navigasi</span>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#about">
+          <i class="fa-regular fa-user"></i>
+          <span>Profil Tentang Satria</span>
+          <span class="cmd-item-badge">Navigasi</span>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#skills">
+          <i class="fa-solid fa-code"></i>
+          <span>Matriks Keahlian & Tech Stack</span>
+          <span class="cmd-item-badge">Navigasi</span>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#journey">
+          <i class="fa-solid fa-timeline"></i>
+          <span>Linimasa Karier & Pendidikan</span>
+          <span class="cmd-item-badge">Navigasi</span>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#certificates">
+          <i class="fa-solid fa-certificate"></i>
+          <span>Sertifikat & Kredensial Resmi</span>
+          <span class="cmd-item-badge">Navigasi</span>
+        </div>
+        <div class="cmd-item" data-action="goto" data-target="#contact">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span>Formulir Kontak Kolaborasi</span>
+          <span class="cmd-item-badge">Kontak</span>
+        </div>
+
+        <!-- Kategori: Aksi Cepat Interaktif -->
+        <div class="cmd-group-title">Aksi & Utilitas Cepat</div>
+        <div class="cmd-item" data-action="theme-toggle">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+          <span>Ganti Mode Gelap / Terang</span>
+          <span class="cmd-item-badge">Tema</span>
+        </div>
+        <div class="cmd-item" data-action="toggle-music">
+          <i class="fa-solid fa-music"></i>
+          <span>Putar / Jeda Musik Lofi Latar Belakang</span>
+          <span class="cmd-item-badge">Audio</span>
+        </div>
+        <div class="cmd-item" data-action="download-cv">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span>Unduh Curriculum Vitae (CV PDF)</span>
+          <span class="cmd-item-badge">Unduh</span>
+        </div>
+        <div class="cmd-item" data-action="copy-email">
+          <i class="fa-regular fa-copy"></i>
+          <span>Salin Alamat Email Satria Pratama</span>
+          <span class="cmd-item-badge">Salin</span>
+        </div>
+      </div>
+
+      <div class="cmd-footer">
+        <span>Gunakan <kbd>↑</kbd> <kbd>↓</kbd> untuk memilih</span>
+        <span><kbd>Enter</kbd> untuk mengeksekusi</span>
+        <span><kbd>ESC</kbd> untuk menutup</span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ==============================================
+       TOMBOL PROGRESS BACK-TO-TOP
+  =============================================== -->
+  <button class="btn-back-to-top" id="btnBackToTop" aria-label="Kembali ke Bagian Teratas" title="Kembali ke Atas">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
+      <circle class="progress-ring-track" stroke="rgba(255, 255, 255, 0.1)" stroke-width="3" fill="transparent" r="21"
+        cx="24" cy="24" />
+      <circle class="progress-ring-indicator" id="progressRingIndicator" stroke="var(--neon-cyan)" stroke-width="3"
+        stroke-linecap="round" fill="transparent" r="21" cx="24" cy="24" />
+    </svg>
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ==============================================
+       TOAST NOTIFICATION (FEEDBACK SUBMIT & AKSI)
+  =============================================== -->
+  <div class="toast-notification" id="toastNotification" role="alert" aria-live="polite">
+    <div class="toast-icon" id="toastIcon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="toast-content">
+      <h4 class="toast-title" id="toastTitle">Berhasil!</h4>
+      <p class="toast-desc" id="toastDesc">Pesan Anda telah diterima. Terima kasih telah menghubungi!</p>
+    </div>
+    <button class="toast-close" id="toastClose" aria-label="Tutup Notifikasi">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- ==============================================
+       FOOTER LENGKAP DENGAN SITEMAP & STATS
+  =============================================== -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <div class="footer-top-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo">
+            <span class="logo-symbol">&lt;</span>Satria<span class="logo-accent">.dev</span><span
+              class="logo-symbol">/&gt;</span>
+          </a>
+          <p class="footer-tagline">Crafting digital sensations with pure code, high aesthetic standard, and
+            micro-interaction perfection.</p>
+          <div class="footer-locale">
+            <i class="fa-solid fa-location-dot"></i> Ruteng, Manggarai, Nusa Tenggara Timur, Indonesia
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Navigasi Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#about">Tentang Profil</a></li>
+            <li><a href="#skills">Matriks Keahlian</a></li>
+            <li><a href="#journey">Linimasa Karier</a></li>
+            <li><a href="#certificates">Sertifikat Resmi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Fitur & Eksplorasi</h4>
+          <ul class="footer-links">
+            <li><a href="#contact">Formulir Kontak</a></li>
+            <li><a href="cv-satria-pratama.pdf" target="_blank" rel="noopener noreferrer">Unduh CV (PDF)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Konsultasi Cepat</h4>
+          <p class="footer-col-desc">Punya proyek impian atau ingin berkonsultasi? Jangan ragu mengirimkan email.</p>
+          <a href="mailto:satriajehadu@gmail.com" class="btn btn-outline btn-sm">
+            <i class="fa-regular fa-envelope"></i> Surel Sekarang
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <strong>Frederich Satria Pratama Putra Jehadu</strong>. Seluruh hak cipta dilindungi
+          undang-undang.</p>
+        <p class="footer-love">Dibuat dengan <span class="heart-pulse">❤️</span>, CSS Modern Glassmorphism, &amp;
+          Vanilla JavaScript murni.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Script Interaktif Utama -->
+  <script src="script.js"></script>
+</body>
+
+</html>
